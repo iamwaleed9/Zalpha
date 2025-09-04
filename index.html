@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zalpha Store — E‑Commerce Storefront</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#eef9ff',
+              100: '#d8f1ff',
+              200: '#b6e5ff',
+              300: '#86d4ff',
+              400: '#4fbaff',
+              500: '#1fa0ff',  /* primary */
+              600: '#0f83db',
+              700: '#0f6ab0',
+              800: '#125a8b',
+              900: '#144a6f',
+            },
+            accent: {
+              50:  '#f3fcf8',
+              100: '#d6f6e8',
+              200: '#aeead3',
+              300: '#7eddbb',
+              400: '#4ecfa1',
+              500: '#2dbf89',  /* secondary */
+              600: '#1ea272',
+              700: '#1a835e',
+              800: '#17694d',
+              900: '#135540',
+            }
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(2, 12, 27, 0.06)'
+          }
+        }
+      }
+    }
+  </script> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'; }
+    .container { max-width: 1200px; }
+  </style>
+</head>
+<body class="bg-white text-slate-800">
+  <!-- Top Promo Bar -->
+  <div class="bg-brand-600 text-white text-sm">
+    <div class="container mx-auto px-4 py-2 flex items-center justify-between">
+      <p class="hidden sm:block">🚚 Free delivery on orders over PKR 2,000</p>
+      <div class="flex items-center gap-4 ml-auto">
+        <a href="#" class="hover:underline">Help</a>
+        <a href="#" class="hover:underline">Track Order</a>
+        <a href="#" class="hover:underline">Sell on Zalpha</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur shadow-soft">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center gap-4 py-3">
+        <!-- Mobile menu button -->
+        <button id="menuBtn" class="lg:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2 font-extrabold text-xl">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-brand-600 text-white">Z</span>
+          <span>Zalpha</span>
+        </a>
+        <!-- Search -->
+        <div class="hidden md:flex flex-1">
+          <form class="w-full">
+            <label class="relative block">
+              <span class="sr-only">Search</span>
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+
+              <input class="placeholder:italic placeholder:text-slate-400 block bg-white w-full border border-slate-200 rounded-xl py-2 pl-10 pr-3 shadow-soft focus:outline-none focus:border-brand-500 focus:ring-brand-500 focus:ring-2 sm:text-sm" placeholder="Search for products, brands and more…" type="text" />
+            </label>
+          </form>
+        </div>
+        <!-- Actions -->
+        <nav class="ml-auto flex items-center gap-2">
+          <a href="#" class="hidden md:inline-flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path d="M11.7 2.006a.75.75 0 0 1 .6 0c.77.33 1.83 1.2 2.699 2.773.895 1.619 1.5 3.72 1.5 6.221 0 2.502-.605 4.603-1.5 6.222-.869 1.573-1.928 2.443-2.7 2.772a.75.75 0 0 1-.598 0c-.772-.329-1.831-1.199-2.7-2.772-.894-1.619-1.5-3.72-1.5-6.222 0-2.502.606-4.602 1.5-6.221.869-1.573 1.928-2.444 2.7-2.773Z"/></svg>
+            <span>Location</span>
+          </a>
+          <a href="#" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path fill-rule="evenodd" d="M12 2.25a4.5 4.5 0 0 0-4.5 4.5V9A3.75 3.75 0 0 0 3.75 12.75v4.5A3.75 3.75 0 0 0 7.5 21h9a3.75 3.75 0 0 0 3.75-3.75v-4.5A3.75 3.75 0 0 0 16.5 9V6.75a4.5 4.5 0 0 0-4.5-4.5Zm3 7.5V6.75a3 3 0 1 0-6 0V9.75a.75.75 0 0 1-1.5 0V6.75a4.5 4.5 0 1 1 9 0V9.75a.75.75 0 0 1-1.5 0Z" clip-rule="evenodd"/></svg>
+            <span>Sign In</span>
+          </a>
+          <a href="#" class="relative inline-flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-slate-100">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path d="M2.25 3a.75.75 0 0 0 0 1.5h1.5l2.52 10.095A3 3 0 0 0 9.21 17.25h6.33a3 3 0 0 0 2.94-2.277l1.5-6A.75.75 0 0 0 19.26 8.25H6.702l-.66-2.64A1.5 1.5 0 0 0 4.59 4.5H2.25Z"/><path d="M8.25 20.25a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm9 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+            <span>Cart</span>
+            <span id="cartBadge" class="absolute -top-1 -right-1 inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-accent-600 text-white text-xs px-1">0</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Mobile Search -->
+      <div class="md:hidden pb-3">
+        <form>
+          <label class="relative block">
+            <span class="sr-only">Search</span>
+            <span class="absolute inset-y-0 left-0 flex items-center pl-3">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5 text-slate-400"><path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 1 1 3.833 9.5l3.333 3.333a1 1 0 0 1-1.414 1.414l-3.333-3.333A5.5 5.5 0 0 1 9 3.5Zm-3.5 5.5a3.5 3.5 0 1 0 7 0a3.5 3.5 0 0 0-7 0Z" clip-rule="evenodd"/></svg>
+            </span>
+            <input class="placeholder:italic placeholder:text-slate-400 block bg-white w-full border border-slate-200 rounded-xl py-2 pl-10 pr-3 shadow-soft focus:outline-none focus:border-brand-500 focus:ring-brand-500 focus:ring-2 sm:text-sm" placeholder="Search products…" type="text" />
+          </label>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileNav" class="lg:hidden hidden">
+      <div class="border-t border-slate-200">
+        <div class="container mx-auto px-4 py-3 grid grid-cols-2 gap-3 text-sm">
+          <a class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100" href="#categories">Categories</a>
+          <a class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100" href="#flash-sale">Flash Sale</a>
+          <a class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100" href="#bestsellers">Best Sellers</a>
+          <a class="px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100" href="#new">New Arrivals</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Nav Desktop -->
+  <nav class="hidden lg:block border-b border-slate-200">
+    <div class="container mx-auto px-4">
+      <ul class="flex gap-6 text-sm py-3">
+        <li><a class="hover:text-brand-600" href="#categories">All Categories</a></li>
+        <li><a class="hover:text-brand-600" href="#">Electronics</a></li>
+        <li><a class="hover:text-brand-600" href="#">Fashion</a></li>
+        <li><a class="hover:text-brand-600" href="#">Beauty & Health</a></li>
+        <li><a class="hover:text-brand-600" href="#">Home & Living</a></li>
+        <li><a class="hover:text-brand-600" href="#">Sports</a></li>
+        <li><a class="hover:text-brand-600" href="#">Groceries</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative">
+    <div class="container mx-auto px-4 py-8 lg:py-12 grid lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Categories rail (desktop) -->
+      <aside class="hidden lg:block lg:col-span-3">
+        <div class="rounded-2xl border border-slate-200 overflow-hidden">
+          <div class="bg-slate-50 px-4 py-3 font-semibold">Shop by Category</div>
+          <ul class="p-2 divide-y divide-slate-100">
+            <li><a class="block px-4 py-3 hover:bg-slate-50" href="#">Smartphones</a></li>
+            <li><a class="block px-4 py-3 hover:bg-slate-50" href="#">Laptops & Tablets</a></li>
+            <li><a class="block px-4 py-3 hover:bg-slate-50" href="#">Headphones</a></li>
+            <li><a class="block px-4 py-3 hover:bg-slate-50" href="#">Men's Fashion</a></li>
+            <li><a class="block px-4 py-3 hover:bg-slate-50" href="#">Women's Fashion</a></li>
+            <li><a class="block px-4 py-3 hover:bg-slate-50" href="#">Home Appliances</a></li>
+            <li><a class="block px-4 py-3 hover:bg-slate-50" href="#">Gaming</a></li>
+            <li><a class="block px-4 py-3 hover:bg-slate-50" href="#">Toys & Baby</a></li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Hero banner -->
+      <div class="relative rounded-2xl overflow-hidden lg:col-span-9 min-h-[260px] shadow-soft">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1600&auto=format&fit=crop" alt="Hero" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="relative h-full w-full bg-gradient-to-r from-slate-900/70 via-slate-900/20 to-transparent flex items-center">
+          <div class="p-6 md:p-10 text-white max-w-xl">
+            <p class="uppercase tracking-widest text-xs md:text-sm text-white/80 mb-2">Mega Electronics Week</p>
+            <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Up to 60% off on Top Tech</h1>
+            <p class="mt-3 text-white/90">Grab unbeatable deals on smartphones, laptops, audio & accessories. Limited time only!</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a href="#flash-sale" class="inline-flex items-center gap-2 rounded-xl bg-brand-500 hover:bg-brand-600 px-5 py-3 font-semibold">Shop Deals
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5"><path fill-rule="evenodd" d="M4.5 12a.75.75 0 0 1 .75-.75h11.69l-3.72-3.72a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 1 1-1.06-1.06l3.72-3.72H5.25A.75.75 0 0 1 4.5 12Z" clip-rule="evenodd"/></svg>
+              </a>
+              <a href="#new" class="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 px-5 py-3 font-semibold">New Arrivals</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Badges -->
+  <section class="container mx-auto px-4 pb-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="flex items-center gap-3 rounded-2xl border border-slate-200 p-4">
+      <div class="h-10 w-10 rounded-xl bg-accent-100 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6 text-accent-700"><path d="M11.25 3.75a.75.75 0 0 0-1.5 0V6H7.5A2.25 2.25 0 0 0 5.25 8.25v7.5A2.25 2.25 0 0 0 7.5 18h2.25v2.25a.75.75 0 0 0 1.5 0V18H13.5a2.25 2.25 0 0 0 2.25-2.25v-7.5A2.25 2.25 0 0 0 13.5 6h-2.25V3.75Z"/></svg>
+      </div>
+      <div>
+        <p class="font-semibold">24/7 Support</p>
+        <p class="text-sm text-slate-500">We’re here anytime</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 rounded-2xl border border-slate-200 p-4">
+      <div class="h-10 w-10 rounded-xl bg-accent-100 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6 text-accent-700"><path d="M6.75 3A2.25 2.25 0 0 0 4.5 5.25v13.5A2.25 2.25 0 0 0 6.75 21h10.5A2.25 2.25 0 0 0 19.5 18.75V8.56a2.25 2.25 0 0 0-.659-1.591l-3.81-3.81A2.25 2.25 0 0 0 13.44 2.5H6.75Z"/></svg>
+      </div>
+      <div>
+        <p class="font-semibold">Secure Checkout</p>
+        <p class="text-sm text-slate-500">SSL encryption</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 rounded-2xl border border-slate-200 p-4">
+      <div class="h-10 w-10 rounded-xl bg-accent-100 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6 text-accent-700"><path d="M2.25 13.5a.75.75 0 0 1 .75-.75H6a.75.75 0 0 1 .75.75v5.25h10.5V13.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21a.75.75 0 0 1-.75.75H3a.75.75 0 0 1-.75-.75v-7.5Z"/></svg>
+      </div>
+      <div>
+        <p class="font-semibold">Easy Returns</p>
+        <p class="text-sm text-slate-500">7-day policy</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 rounded-2xl border border-slate-200 p-4">
+      <div class="h-10 w-10 rounded-xl bg-accent-100 flex items-center justify-center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="h-6 w-6 text-accent-700"><path d="M1.5 2.25A.75.75 0 0 1 2.25 1.5h2.86a1.5 1.5 0 0 1 1.41.99l.77 2.048h13.71a.75.75 0 0 1 .73.936l-1.83 6.41a2.25 2.25 0 0 1-2.16 1.654H8.27l-.6 2.23h10.58a.75.75 0 0 1 0 1.5H6.9a1.5 1.5 0 0 1-1.455-1.857l.86-3.218L3.06 3.968A.75.75 0 0 1 3.75 2.97H2.25a.75.75 0 0 1-.75-.72Z"/></svg>
+      </div>
+      <div>
+        <p class="font-semibold">Fast Delivery</p>
+        <p class="text-sm text-slate-500">Nationwide</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flash Sale -->
+  <section id="flash-sale" class="container mx-auto px-4 py-8">
+    <div class="flex items-end justify-between mb-5">
+      <div>
+        <h2 class="text-2xl font-bold">Flash Sale</h2>
+        <p class="text-sm text-slate-500">Hurry up! Sale ends in <span id="countdown" class="font-semibold text-accent-700">—:—:—</span></p>
+      </div>
+      <a href="#" class="text-brand-700 hover:text-brand-800 font-semibold text-sm">View all</a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <!-- Product card template repeated -->
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <div class="relative">
+          <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?q=80&w=1200&auto=format&fit=crop" alt="Wireless Headphones" />
+          <span class="absolute top-2 left-2 text-xs font-semibold bg-accent-600 text-white px-2 py-1 rounded-md">-35%</span>
+        </div>
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Wireless Noise-Cancelling Headphones</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1" aria-label="rating">
+            <span>★ ★ ★ ★ ☆</span>
+            <span class="text-slate-500 text-xs">(1.2k)</span>
+          </div>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span class="text-lg font-bold">PKR 9,999</span>
+            <span class="text-slate-400 line-through text-sm">PKR 15,499</span>
+          </div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <div class="relative">
+          <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1200&auto=format&fit=crop" alt="Laptop" />
+          <span class="absolute top-2 left-2 text-xs font-semibold bg-accent-600 text-white px-2 py-1 rounded-md">-22%</span>
+        </div>
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Ultrabook 14" i7 16GB 512GB</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ★</span><span class="text-slate-500 text-xs">(342)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 189,999</span><span class="text-slate-400 line-through text-sm">PKR 244,999</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <div class="relative">
+          <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop" alt="Smartwatch" />
+          <span class="absolute top-2 left-2 text-xs font-semibold bg-accent-600 text-white px-2 py-1 rounded-md">-18%</span>
+        </div>
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Smartwatch Series 7 GPS 44mm</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ☆</span><span class="text-slate-500 text-xs">(889)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 49,499</span><span class="text-slate-400 line-through text-sm">PKR 60,499</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <div class="relative">
+          <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop" alt="Sneakers" />
+          <span class="absolute top-2 left-2 text-xs font-semibold bg-accent-600 text-white px-2 py-1 rounded-md">-40%</span>
+        </div>
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Men's Lightweight Running Sneakers</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ☆</span><span class="text-slate-500 text-xs">(1.8k)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 5,999</span><span class="text-slate-400 line-through text-sm">PKR 9,999</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <div class="relative">
+          <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=1200&auto=format&fit=crop" alt="Camera" />
+          <span class="absolute top-2 left-2 text-xs font-semibold bg-accent-600 text-white px-2 py-1 rounded-md">-12%</span>
+        </div>
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Mirrorless Camera 24MP + Kit Lens</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ☆</span><span class="text-slate-500 text-xs">(212)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 129,999</span><span class="text-slate-400 line-through text-sm">PKR 149,999</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wide Banner -->
+  <section class="container mx-auto px-4">
+    <div class="relative mb-10 rounded-2xl overflow-hidden shadow-soft">
+      <img src="https://images.unsplash.com/photo-1516542076529-1ea3854896e1?q=80&w=1600&auto=format&fit=crop" alt="Lifestyle banner" class="w-full h-56 object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-slate-900/70 via-slate-900/20 to-transparent flex items-center">
+        <div class="p-6 md:p-10 text-white max-w-xl">
+          <h3 class="text-2xl font-bold">Style Refresh — Up to 50% Off</h3>
+          <p class="mt-2 text-white/90">Upgrade your wardrobe with the latest fits and footwear.</p>
+          <a href="#" class="mt-4 inline-flex items-center gap-2 rounded-xl bg-accent-600 hover:bg-accent-700 px-5 py-3 font-semibold">Shop Fashion</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section id="categories" class="container mx-auto px-4 py-6">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-2xl font-bold">Featured Categories</h2>
+      <a href="#" class="text-brand-700 hover:text-brand-800 font-semibold text-sm">View all</a>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+      <!-- Category card -->
+      <a href="#" class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft bg-white">
+        <img class="h-28 w-full object-cover" src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=1200&auto=format&fit=crop" alt="Wearables" />
+        <div class="p-3">
+          <p class="font-semibold group-hover:text-brand-700">Wearables</p>
+          <p class="text-xs text-slate-500">1.5k products</p>
+        </div>
+      </a>
+      <a href="#" class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft bg-white">
+        <img class="h-28 w-full object-cover" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop" alt="Footwear" />
+        <div class="p-3">
+          <p class="font-semibold group-hover:text-brand-700">Footwear</p>
+          <p class="text-xs text-slate-500">3.1k products</p>
+        </div>
+      </a>
+      <a href="#" class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft bg-white">
+        <img class="h-28 w-full object-cover" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?q=80&w=1200&auto=format&fit=crop" alt="Gaming" />
+        <div class="p-3">
+          <p class="font-semibold group-hover:text-brand-700">Gaming</p>
+          <p class="text-xs text-slate-500">980 products</p>
+        </div>
+      </a>
+      <a href="#" class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft bg-white">
+        <img class="h-28 w-full object-cover" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop" alt="Audio" />
+        <div class="p-3">
+          <p class="font-semibold group-hover:text-brand-700">Audio</p>
+          <p class="text-xs text-slate-500">2.2k products</p>
+        </div>
+      </a>
+      <a href="#" class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft bg-white">
+        <img class="h-28 w-full object-cover" src="https://images.unsplash.com/photo-1493666438817-866a91353ca9?q=80&w=1200&auto=format&fit=crop" alt="Beauty" />
+        <div class="p-3">
+          <p class="font-semibold group-hover:text-brand-700">Beauty</p>
+          <p class="text-xs text-slate-500">4.6k products</p>
+        </div>
+      </a>
+      <a href="#" class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft bg-white">
+        <img class="h-28 w-full object-cover" src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1200&auto=format&fit=crop" alt="Home" />
+        <div class="p-3">
+          <p class="font-semibold group-hover:text-brand-700">Home & Living</p>
+          <p class="text-xs text-slate-500">5.4k products</p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Best Sellers -->
+  <section id="bestsellers" class="container mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-2xl font-bold">Best Sellers</h2>
+      <div class="flex gap-2">
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 text-sm hover:bg-slate-50">Today</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 text-sm hover:bg-slate-50">This Week</button>
+        <button class="px-3 py-1.5 rounded-lg border border-slate-200 text-sm hover:bg-slate-50">Monthly</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <!-- Repeatable product card (no discount) -->
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1512499617640-c2f999098c32?q=80&w=1200&auto=format&fit=crop" alt="Phone" />
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">5G Smartphone 128GB Dual SIM</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ☆</span><span class="text-slate-500 text-xs">(2.4k)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 74,999</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop" alt="Backpack" />
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Urban Travel Backpack 25L</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ★</span><span class="text-slate-500 text-xs">(531)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 8,499</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop" alt="Shoes" />
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Women's Everyday Sneakers</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ☆</span><span class="text-slate-500 text-xs">(1.1k)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 6,799</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?q=80&w=1200&auto=format&fit=crop" alt="Keyboard" />
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Mechanical Keyboard RGB</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ★</span><span class="text-slate-500 text-xs">(3.3k)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 13,499</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1539874754764-5a96559165b0?q=80&w=1200&auto=format&fit=crop" alt="Blender" />
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Kitchen Blender 700W</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ☆</span><span class="text-slate-500 text-xs">(764)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 9,199</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- New Arrivals -->
+  <section id="new" class="container mx-auto px-4 py-8">
+    <div class="flex items-center justify-between mb-5">
+      <h2 class="text-2xl font-bold">New Arrivals</h2>
+      <a href="#" class="text-brand-700 hover:text-brand-800 font-semibold text-sm">View all</a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <!-- Repeatable product card -->
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=1200&auto=format&fit=crop" alt="Earbuds" />
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">True Wireless Earbuds Pro</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ☆</span><span class="text-slate-500 text-xs">(89)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 12,499</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1523206489230-c012c64b2b48?q=80&w=1200&auto=format&fit=crop" alt="Watch" />
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Minimalist Analog Watch</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ☆</span><span class="text-slate-500 text-xs">(192)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 14,999</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1200&auto=format&fit=crop" alt="Chair" />
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Ergonomic Office Chair</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ☆</span><span class="text-slate-500 text-xs">(231)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 29,999</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1603484477859-abe6a73f936d?q=80&w=1200&auto=format&fit=crop" alt="Cookware" />
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Non-stick Cookware Set (5pc)</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ☆</span><span class="text-slate-500 text-xs">(412)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 11,499</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="group rounded-2xl border border-slate-200 overflow-hidden hover:shadow-soft transition bg-white">
+        <img class="h-44 w-full object-cover" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop" alt="Headphones" />
+        <div class="p-3">
+          <h3 class="line-clamp-2 font-semibold">Studio Headphones Over‑Ear</h3>
+          <div class="flex items-center gap-1 text-yellow-500 text-sm mt-1"><span>★ ★ ★ ★ ★</span><span class="text-slate-500 text-xs">(1.1k)</span></div>
+          <div class="mt-2 flex items-baseline gap-2"><span class="text-lg font-bold">PKR 17,999</span></div>
+          <button class="add-to-cart mt-3 w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white py-2 font-semibold">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="container mx-auto px-4 py-10">
+    <div class="rounded-2xl border border-slate-200 p-6 md:p-10 bg-gradient-to-br from-brand-50 to-accent-50">
+      <div class="grid md:grid-cols-2 gap-6 items-center">
+        <div>
+          <h3 class="text-2xl font-bold">Get exclusive offers in your inbox</h3>
+          <p class="text-slate-600 mt-2">Subscribe to receive updates on new products and special offers.</p>
+        </div>
+        <form class="flex gap-3">
+          <input type="email" required placeholder="Enter your email" class="flex-1 rounded-xl border border-slate-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          <button class="rounded-xl bg-accent-600 hover:bg-accent-700 text-white px-6 py-3 font-semibold">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="container mx-auto px-4 py-12 grid sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center gap-2 font-extrabold text-xl text-white mb-3">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-brand-500 text-white">Z</span>
+          <span>Zalpha</span>
+        </div>
+        <p class="text-slate-400 text-sm">Pakistan's modern online marketplace. Quality products, fast delivery, secure payments.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Customer Service</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white">Help Center</a></li>
+          <li><a href="#" class="hover:text-white">How to Buy</a></li>
+          <li><a href="#" class="hover:text-white">Returns & Refunds</a></li>
+          <li><a href="#" class="hover:text-white">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">About</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white">About Zalpha</a></li>
+          <li><a href="#" class="hover:text-white">Careers</a></li>
+          <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-3">Download App</h4>
+        <div class="flex gap-3">
+          <a href="#" class="inline-flex items-center justify-center rounded-xl border border-slate-700 px-3 py-2 hover:bg-slate-800">
+            <img class="h-6" src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Apple_logo_black.svg" alt="App Store" />
+          </a>
+          <a href="#" class="inline-flex items-center justify-center rounded-xl border border-slate-700 px-3 py-2 hover:bg-slate-800">
+            <img class="h-6" src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store" />
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-slate-800">
+      <div class="container mx-auto px-4 py-4 text-sm text-slate-400 flex flex-wrap items-center justify-between gap-2">
+        <p>© <span id="year"></span> Zalpha. All rights reserved.</p>
+        <div class="flex items-center gap-3">
+          <img class="h-6" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/1200px-Visa.svg.png" alt="Visa" />
+          <img class="h-6" src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="MasterCard" />
+          <img class="h-6" src="https://upload.wikimedia.org/wikipedia/commons/5/5a/JazzCash_logo.png" alt="JazzCash" />
+          <img class="h-6" src="https://upload.wikimedia.org/wikipedia/commons/5/59/Easypaisa_Logo.png" alt="Easypaisa" />
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-5 z-[60] hidden">
+    <div class="rounded-xl bg-slate-900 text-white px-4 py-3 shadow-soft text-sm">Added to cart 🛒</div>
+  </div>
+>
+</body>
+</html>
